@@ -2,6 +2,7 @@ const express = require("express");
 const webpush = require("web-push");
 const bodyParser = require("body-parser");
 const path = require("path");
+require("dotenv").config();
 
 const app = express();
 
@@ -10,15 +11,11 @@ app.use(express.static(path.join(__dirname, "client")));
 
 app.use(bodyParser.json());
 
-const publicVapidKey =
-  "BJthRQ5myDgc7OSXzPCMftGw-n16F7zQBEN7EUD6XxcfTTvrLGWSIG7y_JxiWtVlCFua0S8MTB5rPziBqNx1qIo";
-const privateVapidKey = "3KzvKasA2SoCxsp0iIG_o9B0Ozvl1XDwI63JRKNIWBM";
+const publicVapidKey = process.env.VAPID_PUBLIC;
+const privateVapidKey = process.env.VAPID_PRIVATE;
+const email = process.env.VAPID_CONTACT;
 
-webpush.setVapidDetails(
-  "mailto:test@test.com",
-  publicVapidKey,
-  privateVapidKey
-);
+webpush.setVapidDetails(email, publicVapidKey, privateVapidKey);
 
 // Subscribe Route
 app.post("/subscribe", (req, res) => {
@@ -34,7 +31,7 @@ app.post("/subscribe", (req, res) => {
   // Pass object into sendNotification
   webpush
     .sendNotification(subscription, payload)
-    .catch(err => console.error(err));
+    .catch((err) => console.error(err));
 });
 
 const port = 5000;

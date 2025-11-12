@@ -8,3 +8,4 @@ self.addEventListener("push", e => {
     icon: "http://image.ibb.co/frYOFd/tmlogo.png"
   });
 });
+

@@ -1,5 +1,6 @@
 const publicVapidKey =
-  "BJthRQ5myDgc7OSXzPCMftGw-n16F7zQBEN7EUD6XxcfTTvrLGWSIG7y_JxiWtVlCFua0S8MTB5rPziBqNx1qIo";
+  "BAE8kCfB6atJrARYJ9RAY_0TB8X5vLIXJ4w2bjTKBe8gPDXVgKKXXmNpUiRg3tT0SA1MvcR_ZEwR8NbKzg-ZjAk";
+
 
 // Check for service worker
 if ("serviceWorker" in navigator) {
